@@ -53,7 +53,9 @@
   <a href="#recognition">Recognition</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="#why-ube-the-problem-tanim-solves">About TANIM</a> ·
-  <a href="#credits">Credits &amp; FAQ</a>
+  <a href="#product-walkthrough">Walkthrough</a> ·
+  <a href="#credits">Credits</a> ·
+  <a href="#faq">FAQ</a>
 </p>
 
 ---
@@ -213,57 +215,33 @@ TANIM addresses this visibility gap before growers buy seed. A farmer or coopera
 
 ### Product Walkthrough
 
-#### 1. Planting Simulator (La Trinidad, Benguet Ube Example)
-
-Open the **La Trinidad ube example** from the welcome screen to inspect an 8-hectare purple yam draft in Benguet, compare it against alternative crops for the same harvest quarter, and register the plan locally when ready.
+#### Test a planting decision
 
 <p align="center">
-  <a href="docs/assets/simulator.png">
-    <img src="docs/assets/simulator.png" width="760" alt="TANIM planting simulator showing an 8-hectare purple yam plan in La Trinidad, Benguet with PSA Benguet production, area, and farmgate price history.">
-  </a>
+  <a href="https://miraflowwer.github.io/Tanim/"><img src="docs/assets/simulator.gif" width="900" alt="Open the La Trinidad example, inspect PSA history and review the draft." /></a>
 </p>
-<p align="center">
-  <em>Planting simulator comparing an 8-hectare purple yam draft in La Trinidad, Benguet against PSA history and alternative highland crops.</em>
-</p>
+<p align="center"><em>Review an 8-hectare purple yam plan in La Trinidad, Benguet against historical production and farmgate prices before registering it.</em></p>
 
-#### 2. Luzon Regional Supply Map
-
-Compare official PSA quarterly totals and local cooperative hectares across all eight Luzon regions in a single view, with a keyboard-accessible region list alongside the map and explicit "No data" labels where PSA does not report coverage (such as NCR).
+#### Compare supply across Luzon
 
 <p align="center">
-  <a href="docs/assets/supply-map.png">
-    <img src="docs/assets/supply-map.png" width="760" alt="TANIM Luzon supply map comparing purple yam production and farmgate prices across Luzon regions.">
-  </a>
+  <a href="https://miraflowwer.github.io/Tanim/"><img src="docs/assets/supply-map.gif" width="900" alt="The supply map switches from CAR to Cagayan Valley and NCR." /></a>
 </p>
-<p align="center">
-  <em>Luzon supply map comparing purple yam history across regions for a shared harvest quarter.</em>
-</p>
+<p align="center"><em>Select a region to compare quarterly production. NCR shows missing data separately from zero production.</em></p>
 
-#### 3. 90-Crop Library
-
-Browse 90 Luzon crops with English, Tagalog, and scientific names plus custom SVG botanical icons. Eleven crops, including **Purple yam (Ube)**, link directly to bundled PSA OpenSTAT production, area, and farmgate price series.
+#### Find a crop by its local name
 
 <p align="center">
-  <a href="docs/assets/crop-library.png">
-    <img src="docs/assets/crop-library.png" width="760" alt="TANIM crop library displaying 90 Luzon crops with botanical illustrations and PSA data indicators.">
-  </a>
+  <a href="https://miraflowwer.github.io/Tanim/"><img src="docs/assets/crop-library.gif" width="900" alt="Filter root crops and search for ube to open purple yam." /></a>
 </p>
-<p align="center">
-  <em>Bilingual 90-crop catalog highlighting the 11 crops with bundled PSA OpenSTAT coverage.</em>
-</p>
+<p align="center"><em>Search 90 crops by English, Tagalog, or scientific name. Eleven include historical PSA series.</em></p>
 
-#### 4. Cooperative Ledger
-
-Coordinators can track registered member hectares by municipality, crop, and quarter, reopen any group directly in the simulator, or remove outdated plans with instant total recalculation.
+#### Check the cooperative total
 
 <p align="center">
-  <a href="docs/assets/cooperative.png">
-    <img src="docs/assets/cooperative.png" width="760" alt="TANIM cooperative ledger summarizing registered local hectares by municipality, crop, and harvest quarter.">
-  </a>
+  <a href="https://miraflowwer.github.io/Tanim/"><img src="docs/assets/cooperative.gif" width="900" alt="Register the reviewed plan and open the cooperative ledger." /></a>
 </p>
-<p align="center">
-  <em>Cooperative ledger aggregating registered local planting plans for coordinator review.</em>
-</p>
+<p align="center"><em>Registering the draft adds 8 hectares to the local cooperative ledger for the selected harvest quarter.</em></p>
 
 See the full gallery, including the **Tagalog interface** and **mobile layout**, in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -273,64 +251,6 @@ See the full gallery, including the **Tagalog interface** and **mobile layout**,
 - **Offline-First & Checksum-Verified Data**: Once installed, TANIM runs completely offline. Bundled PSA OpenSTAT snapshots are verified via SHA-256 checksum on startup and loaded into SQLite inside a transaction.
 - **Exact Arithmetic & Input Guards**: Planting areas are validated in tenths of a hectare (`0.1` to `50.0 ha`), stored as integers in SQLite, and evaluated using Python `Decimal` arithmetic in the risk engine to avoid floating-point drift.
 - **Bilingual & Accessible UI**: Full English and Tagalog support tested automatically with Playwright and axe-core against WCAG 2.2 AA across nine viewports (`320px` to `1920px`), checking zero horizontal overflow and `44px` minimum touch targets.
-
-### Repository Structure
-
-<table align="center">
-  <thead>
-    <tr>
-      <th align="left">Path</th>
-      <th align="left">Responsibility</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><a href="backend/main.py"><code>backend/main.py</code></a></td>
-      <td>FastAPI composition, caching middleware, health/dataset routes, and slice router wiring.</td>
-    </tr>
-    <tr>
-      <td><a href="backend/features/planting/"><code>backend/features/planting/</code></a></td>
-      <td>Planting plan analysis, CRUD endpoints, and decimal-precision risk engine.</td>
-    </tr>
-    <tr>
-      <td><a href="backend/features/supply/"><code>backend/features/supply/</code></a></td>
-      <td>Regional Luzon supply map endpoints, GeoJSON delivery, and geography search.</td>
-    </tr>
-    <tr>
-      <td><a href="backend/features/crops/"><code>backend/features/crops/</code></a></td>
-      <td>90-crop catalog and crop-specific PSA seasonal history endpoints.</td>
-    </tr>
-    <tr>
-      <td><a href="backend/features/cooperative/"><code>backend/features/cooperative/</code></a></td>
-      <td>Cooperative-level aggregation and plan summary endpoints.</td>
-    </tr>
-    <tr>
-      <td><a href="backend/shared/"><code>backend/shared/</code></a></td>
-      <td>SQLite connection/migrations, PSA snapshot seeding, seasonal stats, and shared validation.</td>
-    </tr>
-    <tr>
-      <td><a href="frontend/src/features/"><code>frontend/src/features/</code></a></td>
-      <td>Matching React slices (<code>planting</code>, <code>supply</code>, <code>crops</code>, <code>cooperative</code>) with co-located CSS.</td>
-    </tr>
-    <tr>
-      <td><a href="frontend/src/shared/"><code>frontend/src/shared/</code></a></td>
-      <td>Shared API client, runtime JSON schemas, shell navigation, and seasonal chart components.</td>
-    </tr>
-    <tr>
-      <td><a href="data/"><code>data/</code></a></td>
-      <td>Crop/geography registries, simplified Luzon GeoJSON, and checksum-verified PSA snapshots.</td>
-    </tr>
-    <tr>
-      <td><a href="docs/"><code>docs/</code></a></td>
-      <td><a href="docs/CASE_STUDY.md">Case study</a>, <a href="docs/ARCHITECTURE.md">Architecture &amp; data guide</a>, and <a href="docs/DESIGN.md">Screenshot gallery</a>.</td>
-    </tr>
-  </tbody>
-</table>
-<p align="center">
-  <em>Vertical slice layout across the FastAPI backend, React frontend, bundled PSA data, and documentation.</em>
-</p>
-
----
 
 ## Credits
 
@@ -364,17 +284,37 @@ See the full gallery, including the **Tagalog interface** and **mobile layout**,
 
 ## FAQ
 
-**Why is TANIM centered on ube instead of just tomatoes or lowland vegetables?**  
+<details>
+<summary><strong>Why is TANIM centered on ube instead of just tomatoes or lowland vegetables?</strong></summary>
+
 Baguio and the broader Philippines face recurring ube shortages (Cordillera grows less than 2% of recorded national output despite intense processor demand) while growers lack seasonal visibility into what neighboring farms are planting. Ube shows why planting coordination matters for both shortages and gluts.
 
-**Does TANIM require an internet connection after setup?**  
+</details>
+
+<details>
+<summary><strong>Does TANIM require an internet connection after setup?</strong></summary>
+
 No. All registries, Luzon map geometry, and PSA OpenSTAT snapshots are bundled locally and loaded into SQLite. Plans you register stay on your computer.
 
-**Does TANIM predict future crop prices?**  
+</details>
+
+<details>
+<summary><strong>Does TANIM predict future crop prices?</strong></summary>
+
 No. TANIM reports historical PSA OpenSTAT quarterly production, planted area, and monthly farmgate prices alongside locally registered hectares. Historical prices cannot guarantee what buyers will pay next harvest.
 
-**Why do some crops show a dash instead of PSA numbers?**  
+</details>
+
+<details>
+<summary><strong>Why do some crops show a dash instead of PSA numbers?</strong></summary>
+
 Eleven of the 90 registered crops currently map to official PSA OpenSTAT series (including purple yam, tomato, cabbage, carrot, onion, garlic, eggplant, okra, squash, cucumber, and lettuce). You can still plan and register hectares for any of the 90 crops even when PSA data is unavailable.
 
-**How do I refresh the PSA OpenSTAT dataset?**  
+</details>
+
+<details>
+<summary><strong>How do I refresh the PSA OpenSTAT dataset?</strong></summary>
+
 Run `python scripts/refresh_data.py` from the repository root with Python 3.11+ and `curl`, then review the updated `data/snapshots/manifest.json` and run `pytest`. Full review steps are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#review-a-refresh).
+
+</details>
