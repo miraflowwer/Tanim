@@ -225,14 +225,14 @@ TANIM addresses this visibility gap before growers buy seed. A farmer or coopera
 #### Compare supply across Luzon
 
 <p align="center">
-  <a href="https://miraflowwer.github.io/Tanim/"><img src="docs/assets/supply-map.gif" width="900" alt="The supply map switches from CAR to Cagayan Valley and NCR." /></a>
+  <a href="https://miraflowwer.github.io/Tanim/"><img src="docs/assets/supply-map.gif" width="900" alt="The supply map switches between Cagayan Valley, CAR and NCR." /></a>
 </p>
 <p align="center"><em>Select a region to compare quarterly production. NCR shows missing data separately from zero production.</em></p>
 
 #### Find a crop by its local name
 
 <p align="center">
-  <a href="https://miraflowwer.github.io/Tanim/"><img src="docs/assets/crop-library.gif" width="900" alt="Filter root crops and search for ube to open purple yam." /></a>
+  <a href="https://miraflowwer.github.io/Tanim/"><img src="docs/assets/crop-library.gif" width="900" alt="Filter root crops and search for ube to add purple yam to a plan." /></a>
 </p>
 <p align="center"><em>Search 90 crops by English, Tagalog, or scientific name. Eleven include historical PSA series.</em></p>
 
