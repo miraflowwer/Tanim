@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://miraflowwer.github.io/tanim/">
+  <a href="[https://miraflowwer.github.io/tanim/](https://miraflowwer.github.io/Tanim/#map)">
     <img alt="Try Live Demo" src="https://img.shields.io/badge/Live_Demo-Try_it_Now-16a34a?style=for-the-badge&amp;labelColor=0f172a&amp;logo=githubpages&amp;logoColor=white">
   </a>
 </p>
