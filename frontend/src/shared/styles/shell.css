@@ -681,15 +681,15 @@ footer b {
   .farm-header [role="group"]::before { transition: transform 280ms ease-in-out; }
   .farm-header [aria-pressed] { transition: color 280ms ease-in-out; }
   .farm-header .horizon circle { animation: sunrise 10s ease-in-out infinite alternate; }
-  .farm-header .row > a svg path:nth-child(2) {
+  .farm-header .row > a[href="#plan"] svg path:nth-child(2) {
     transform-origin: 10px 20px;
     animation: stem-growth 10s ease-in-out infinite;
   }
-  .farm-header .row > a svg path:nth-child(3) {
+  .farm-header .row > a[href="#plan"] svg path:nth-child(3) {
     transform-origin: 11.8px 13.1px;
     animation: lower-leaf 10s ease-in-out infinite;
   }
-  .farm-header .row > a svg path:nth-child(4) {
+  .farm-header .row > a[href="#plan"] svg path:nth-child(4) {
     transform-origin: 13px 10px;
     animation: upper-leaf 10s ease-in-out infinite;
   }
@@ -973,4 +973,19 @@ dialog.info-dialog button:hover { background: #176248; }
   float: right;
   font-size: .8125rem;
   font-weight: 500;
+}
+
+.farm-header .row > .repo-link {
+  margin-left: auto;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.farm-header .row > .repo-link svg {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 359px) {
+  .farm-header .row { width: 98%; gap: 2px; }
+  .farm-header .row > a[href="#plan"] svg { display: none; }
 }

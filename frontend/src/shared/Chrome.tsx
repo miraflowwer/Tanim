@@ -1,5 +1,5 @@
 import { useId, useEffect, useRef, useState } from "react";
-import { Sprout, Map, BookOpen, Users } from "lucide-react";
+import { Github, Sprout, Map, BookOpen, Users } from "lucide-react";
 import { Language, useText } from "./shared";
 export type Prompt = { title: string; body: string | React.ReactElement; confirm?: () => void };
 export function Modal({
@@ -123,6 +123,15 @@ export function Chrome({
         <div className="wrap row">
           <a href="#plan">
             <Sprout /> TANIM
+          </a>
+          <a
+            href="https://github.com/miraflowwer/tanim"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("TANIM on GitHub", "TANIM sa GitHub")}
+            className="repo-link"
+          >
+            <Github aria-hidden="true" />
           </a>
           <div role="group" aria-label={t("Language", "Wika")}>
             {(["en", "tl"] as const).map((l) => (
