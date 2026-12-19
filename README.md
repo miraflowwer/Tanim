@@ -101,7 +101,7 @@
 
 ## Run Locally
 
-You can also open the live zero-setup web version on GitHub Pages at [https://miraflowwer.github.io/tanim/](https://miraflowwer.github.io/tanim/) without installing anything locally.
+You can also open the live zero-setup web version on GitHub Pages at [https://miraflowwer.github.io/Tanim/](https://miraflowwer.github.io/Tanim/) without installing anything locally.
 
 TANIM runs on your machine with an auto-seeded SQLite database and requires no `.env` file or external API keys. You need **Node.js 20+**, **pnpm 9+**, and **Python 3.11+** with `pip` and `venv`.
 
