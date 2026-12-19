@@ -245,12 +245,11 @@ TANIM addresses this visibility gap before growers buy seed. A farmer or coopera
 
 See the full gallery, including the **Tagalog interface** and **mobile layout**, in [docs/DESIGN.md](docs/DESIGN.md).
 
-### Engineering Highlights
+### What we learned
 
-- **Vertical Slice Architecture**: Both the FastAPI backend (`backend/features/`) and React frontend (`frontend/src/features/`) are grouped by domain feature (`planting`, `supply`, `crops`, `cooperative`) rather than horizontal technical layers, keeping routes, UI components, styles, and domain logic cohesive.
-- **Offline-First & Checksum-Verified Data**: Once installed, TANIM runs completely offline. Bundled PSA OpenSTAT snapshots are verified via SHA-256 checksum on startup and loaded into SQLite inside a transaction.
-- **Exact Arithmetic & Input Guards**: Planting areas are validated in tenths of a hectare (`0.1` to `50.0 ha`), stored as integers in SQLite, and evaluated using Python `Decimal` arithmetic in the risk engine to avoid floating-point drift.
-- **Bilingual & Accessible UI**: Full English and Tagalog support tested automatically with Playwright and axe-core against WCAG 2.2 AA across nine viewports (`320px` to `1920px`), checking zero horizontal overflow and `44px` minimum touch targets.
+We learned how easy it is to read a blank cell as a small harvest. When a grower compares regions, a missing report can make a crop look scarce. We kept those gaps visible on the map and in the tables so growers can tell when the figures support a comparison.
+
+The cooperative ledger taught us to be precise about units, too. A member can register a tenth of a hectare. We store that as one whole unit and convert back to hectares for display, so adding and removing plans keeps the total consistent.
 
 ## Credits
 
